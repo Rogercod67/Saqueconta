@@ -1,14 +1,12 @@
 package Model.Entities;
 
-import java.text.SimpleDateFormat;
+import Exception.BussnessExceptions;
 
 public class Account {
 	private Integer number;
 	private String holder;
 	private Double balance;
 	private Double withDrawLimit;
-	
-	private static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 	
 	public Account () {
 		
@@ -51,16 +49,18 @@ public class Account {
 		}
 	
 	public void withDraw (double amount) {
+		validationWithdraw (amount);
+		this.balance = balance - amount;
+	
+	}
+	private void validationWithdraw (double amount) {
 		if (withDrawLimit < amount) {
-			System.out.println("WithDraw Error: The amount excedes withDraw limit");
-			return;
+			throw new BussnessExceptions ("WithDraw Error: The amount excedes withDraw limit");
+			
 		}
 		if (amount > balance) {
-	        System.out.println("Withdraw error: not enough balance");
-	        return;
-		}
-		else {
-		this.balance = balance - amount;
+			throw new BussnessExceptions ("Withdraw error: not enough balance");
+	        
 		}
 	}
 	

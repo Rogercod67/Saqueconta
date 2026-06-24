@@ -4,6 +4,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.Scanner;
 
+import Exception.BussnessExceptions;
 import Model.Entities.Account;
 
 public class Program_Bank {
@@ -27,15 +28,15 @@ public class Program_Bank {
 		
 		System.out.print("Enter amount for withDraw: ");
 		double amount = sc.nextDouble();
+		
+		
+		try {
 		account.withDraw(amount);
-		
-		
-		
 		System.out.println("Update: " + account);
-	
-		
-		
-		
+		}
+		catch (BussnessExceptions e){
+			System.out.println(e.getMessage());
+		}
 		
 		sc.close();
 	}
